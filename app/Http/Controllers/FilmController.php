@@ -1,6 +1,8 @@
 <?php
 
 namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
 class FilmController extends Controller
@@ -98,6 +100,37 @@ class FilmController extends Controller
         $totalFilms = count($films);
 
         return view('films.counter', ["totalFilms" => $totalFilms, "title" => $title]);
+    }
+
+    /**
+     * Create a new film and store it in films.json.
+     */
+    public function createFilm(Request $request)
+    {
+        // dd($request);
+        $films = FilmController::readFilms();
+//mapear los atributos de las pelis
+        $films[] = [
+            'name' => $request->input('name'),
+            'year' => (int) $request->input('year'),
+            'genre' => $request->input('genre'),
+            'country' => $request->input('country'),
+            'duration' => (int) $request->input('duration'),
+            'img_url' => $request->input('img_url'),
+        ];
+//meto la peli en el json
+        Storage::put(
+            '/public/films.json',
+            json_encode($films, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)
+        );
+
+//al añadir peli enseña el listado de peliculas 
+        return view('films.list', [
+            "films" => $films,
+            "title" => "Listado de todas las pelis",
+        ]);
+
+
     }
 
     /**

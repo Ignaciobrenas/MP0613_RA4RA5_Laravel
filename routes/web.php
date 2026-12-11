@@ -31,5 +31,10 @@ Route::middleware('year')->group(function() {
         
     });
 });
+// para la ruta del formulario 
+Route::group(['prefix' => 'filmin'], function () {
+    // es para enlazarlo con el createFilm
+    Route::post('film', [FilmController::class, "createFilm"])->name('createFilm');
+});
 
 

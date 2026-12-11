@@ -102,16 +102,38 @@ class FilmController extends Controller
         return view('films.counter', ["totalFilms" => $totalFilms, "title" => $title]);
     }
 
+    public function isFilm(string $name): bool
+    {
+        $films = FilmController::readFilms();
+        $targetName = mb_strtolower(trim($name), 'UTF-8');
+
+        foreach ($films as $film) {
+            if (mb_strtolower(trim($film['name']), 'UTF-8') === $targetName) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     /**
      * Create a new film and store it in films.json.
      */
     public function createFilm(Request $request)
     {
         // dd($request);
+        $name = trim((string) $request->input('name'));
+
+        if ($this->isFilm($name)) {
+            return redirect('/')
+                ->withInput()
+                ->with('error', "La película '{$name}' ya existe.");
+        }
+
         $films = FilmController::readFilms();
 //mapear los atributos de las pelis
         $films[] = [
-            'name' => $request->input('name'),
+            'name' => $name,
             'year' => (int) $request->input('year'),
             'genre' => $request->input('genre'),
             'country' => $request->input('country'),

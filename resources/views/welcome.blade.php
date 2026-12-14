@@ -27,6 +27,12 @@
 
     <h2 id="create-film-heading" class="mt-4">Añadir Película</h2>
 
+    @if (session('error'))
+        <div class="alert alert-danger" role="alert">
+            {{ session('error') }}
+        </div>
+    @endif
+
     <form action="{{ route('createFilm') }}" method="POST" aria-labelledby="create-film-heading" class="mb-4">
         @csrf
 

@@ -1,32 +1,94 @@
-<!DOCTYPE html>
-<html lang="en">
+@extends('layouts.master')
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Movies List</title>
+@section('title', 'Movies List')
 
-    <!-- Add Bootstrap CSS link -->
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+@section('content')
+    <div class="row">
+        <div class="col-lg-5 mb-4">
+            <section class="card cinema-card h-100" aria-labelledby="catalog-heading">
+                <div class="card-header cinema-card-header py-3">
+                    <h1 id="catalog-heading" class="h4 mb-0">Lista de Peliculas</h1>
+                </div>
+                <div class="card-body p-0">
+                    <div class="list-group list-group-flush">
+                        <a href="/filmout/oldFilms" class="list-group-item list-group-item-action catalog-link">
+                            <span>Pelis antiguas</span>
+                            <span class="badge badge-dark badge-pill">&lt; 2000</span>
+                        </a>
+                        <a href="/filmout/newFilms" class="list-group-item list-group-item-action catalog-link">
+                            <span>Pelis nuevas</span>
+                            <span class="badge badge-dark badge-pill">&ge; 2000</span>
+                        </a>
+                        <a href="/filmout/filmsByYear" class="list-group-item list-group-item-action catalog-link">
+                            <span>Pelis por año</span>
+                            <span class="badge badge-secondary badge-pill">Año</span>
+                        </a>
+                        <a href="/filmout/filmsByGenre" class="list-group-item list-group-item-action catalog-link">
+                            <span>Pelis por género</span>
+                            <span class="badge badge-secondary badge-pill">Género</span>
+                        </a>
+                        <a href="/filmout/sortFilms" class="list-group-item list-group-item-action catalog-link">
+                            <span>Pelis ordenadas por año</span>
+                            <span class="badge badge-warning badge-pill">Desc</span>
+                        </a>
+                        <a href="/filmout/countFilms" class="list-group-item list-group-item-action catalog-link">
+                            <span>Contador de pelis</span>
+                            <span class="badge badge-info badge-pill">Total</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </div>
 
-    <!-- Include any additional stylesheets or scripts here -->
-</head>
+        <div class="col-lg-7 mb-4">
+            <section class="card cinema-card" aria-labelledby="create-film-heading">
+                <div class="card-header cinema-card-header py-3">
+                    <h2 id="create-film-heading" class="h4 mb-0">Añadir Película</h2>
+                </div>
+                <div class="card-body p-4">
+                    @if (session('error'))
+                        <div class="alert alert-danger" role="alert">
+                            {{ session('error') }}
+                        </div>
+                    @endif
 
-<body class="container">
+                    <form action="{{ route('createFilm') }}" method="POST" aria-labelledby="create-film-heading">
+                        @csrf
 
-    <h1 class="mt-4">Lista de Peliculas</h1>
-    <ul>
-        <li><a href=/filmout/oldFilms>Pelis antiguas</a></li>
-        <li><a href=/filmout/newFilms>Pelis nuevas</a></li>
-        <li><a href=/filmout/films>Pelis</a></li>
-    </ul>
-    <!-- Add Bootstrap JS and Popper.js (required for Bootstrap) -->
-    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+                        <div class="form-group">
+                            <label for="name" class="font-weight-bold">Nombre <span class="text-danger" aria-hidden="true">*</span></label>
+                            <input type="text" id="name" name="name" value="{{ old('name') }}" class="form-control" enterkeyhint="next" required>
+                        </div>
 
-    <!-- Include any additional HTML or Blade directives here -->
+                        <div class="form-group">
+                            <label for="year" class="font-weight-bold">Año <span class="text-danger" aria-hidden="true">*</span></label>
+                            <input type="number" id="year" name="year" value="{{ old('year') }}" inputmode="numeric" class="form-control" enterkeyhint="next" required>
+                        </div>
 
-</body>
+                        <div class="form-group">
+                            <label for="genre" class="font-weight-bold">Género <span class="text-danger" aria-hidden="true">*</span></label>
+                            <input type="text" id="genre" name="genre" value="{{ old('genre') }}" class="form-control" enterkeyhint="next" required>
+                        </div>
 
-</html>
+                        <div class="form-group">
+                            <label for="country" class="font-weight-bold">País <span class="text-danger" aria-hidden="true">*</span></label>
+                            <input type="text" id="country" name="country" value="{{ old('country') }}" class="form-control" enterkeyhint="next" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="duration" class="font-weight-bold">Duración (min) <span class="text-danger" aria-hidden="true">*</span></label>
+                            <input type="number" id="duration" name="duration" value="{{ old('duration') }}" inputmode="numeric" class="form-control" enterkeyhint="next" required>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label for="img_url" class="font-weight-bold">Imagen URL <span class="text-danger" aria-hidden="true">*</span></label>
+                            <input type="text" id="img_url" name="img_url" value="{{ old('img_url') }}" class="form-control" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-cinema btn-block">Enviar</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </div>
+@endsection
